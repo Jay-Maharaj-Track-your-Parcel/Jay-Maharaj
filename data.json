@@ -1,48 +1,4 @@
 {
-  "shipments": {
-    "JM1001": {
-      "from": "Nadiad",
-      "to": "Uk",
-      "eta": "29",
-      "status": "Delivered",
-      "events": [
-        {
-          "t": "Delivered",
-          "w": "Uk",
-          "d": "21 Dec, 10:46 pm"
-        },
-        {
-          "t": "Delivered",
-          "w": "Uk",
-          "d": "21 Dec, 10:46 pm"
-        },
-        {
-          "t": "Out for delivery",
-          "w": "Uk",
-          "d": "21 Dec, 10:46 pm"
-        },
-        {
-          "t": "Booked",
-          "w": "Uk",
-          "d": "21 Dec, 10:45 pm"
-        },
-        {
-          "t": "Customs clearance",
-          "w": "Uk",
-          "d": "21 Dec, 10:44 pm"
-        },
-        {
-          "t": "Customs clearance",
-          "w": "",
-          "d": "21 Dec, 10:44 pm"
-        },
-        {
-          "t": "In transit",
-          "w": "Mumbai",
-          "d": "21 Dec, 10:39 pm"
-        }
-      ]
-    }
-  },
+  "shipments": {},
   "phone": "+91 9316164007"
 }
