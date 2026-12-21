@@ -4,8 +4,13 @@
       "from": "Nadiad",
       "to": "Uk",
       "eta": "22",
-      "status": "Out for delivery",
+      "status": "Delivered",
       "events": [
+        {
+          "t": "Delivered",
+          "w": "Uk",
+          "d": "21 Dec, 10:46 pm"
+        },
         {
           "t": "Out for delivery",
           "w": "Uk",
