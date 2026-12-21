@@ -4,8 +4,13 @@
       "from": "",
       "to": "",
       "eta": "29",
-      "status": "In transit",
+      "status": "Customs clearance",
       "events": [
+        {
+          "t": "Customs clearance",
+          "w": "",
+          "d": "21 Dec, 10:44 pm"
+        },
         {
           "t": "In transit",
           "w": "Mumbai",
