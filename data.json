@@ -3,9 +3,14 @@
     "JM1001": {
       "from": "Nadiad",
       "to": "Uk",
-      "eta": "29",
-      "status": "Booked",
+      "eta": "22",
+      "status": "Out for delivery",
       "events": [
+        {
+          "t": "Out for delivery",
+          "w": "Uk",
+          "d": "21 Dec, 10:46 pm"
+        },
         {
           "t": "Booked",
           "w": "Uk",
