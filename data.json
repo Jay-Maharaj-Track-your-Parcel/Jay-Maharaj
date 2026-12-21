@@ -1,11 +1,16 @@
 {
   "shipments": {
     "JM1001": {
-      "from": "",
-      "to": "",
+      "from": "Nadiad",
+      "to": "Uk",
       "eta": "29",
-      "status": "Customs clearance",
+      "status": "Booked",
       "events": [
+        {
+          "t": "Booked",
+          "w": "Uk",
+          "d": "21 Dec, 10:45 pm"
+        },
         {
           "t": "Customs clearance",
           "w": "Uk",
