@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Admin | Jay Maharaj Courier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><img src="logo.png" alt="Jay Maharaj International Courier"></header>
+<main>
+<h1>Admin panel</h1>
+
+<section class="panel" id="setup">
+<h2>Pehli baar setup</h2>
+<div class="grid">
+<div><label for="own">GitHub username</label><input id="own" placeholder="myusername"></div>
+<div><label for="rep">Repository ka naam</label><input id="rep" placeholder="courier-tracking"></div>
+<div class="full"><label for="tok">GitHub token</label><input id="tok" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+<div class="full"><button id="conn" type="button">Connect</button></div>
+</div>
+<div class="msg">Ye details sirf is phone/computer ke browser me save hoti hain.</div>
+</section>
+
+<div id="app" hidden>
+<section class="panel">
+<h2>Daily update</h2>
+<form id="af" class="grid">
+<div class="full"><label for="aid">Tracking number</label><input id="aid" required placeholder="JM1002"></div>
+<div><label for="afrom">From (naye parcel ke liye)</label><input id="afrom" placeholder="Surat"></div>
+<div><label for="ato">To (naye parcel ke liye)</label><input id="ato" placeholder="London, UK"></div>
+<div class="full"><label for="ast">Status</label>
+<select id="ast"><option>Booked</option><option>Picked up</option><option>Departed origin</option><option>In transit</option><option>Customs clearance</option><option>Arrived at destination country</option><option>Out for delivery</option><option>Delivered</option><option>Delivery attempted</option></select></div>
+<div><label for="aw">Abhi kahan hai</label><input id="aw" placeholder="Mumbai airport"></div>
+<div><label for="aeta">Expected delivery</label><input id="aeta" placeholder="25 Dec"></div>
+<div class="full"><button type="submit" id="sv">Save update</button></div>
+</form>
+<div class="msg" id="msg"></div>
+</section>
+<section class="panel"><h2>Sabhi parcels</h2><div id="list"></div></section>
+<section class="panel">
+<h2>Company phone number</h2>
+<div class="grid"><div class="full"><input id="ph" placeholder="+91 98765 43210"></div><div class="full"><button type="button" id="phs">Save number</button></div></div>
+</section>
+<button class="alt" id="out" type="button">Is device se logout</button>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cfg=JSON.parse(localStorage.getItem("jmcfg")||"null"),D=null,sha=null;
+const api=()=>"https://api.github.com/repos/"+cfg.o+"/"+cfg.r+"/contents/data.json";
+const hdr=()=>({"Authorization":"Bearer "+cfg.t,"Accept":"application/vnd.github+json"});
+const dec=b=>decodeURIComponent(escape(atob(b.replace(/\n/g,""))));
+const enc=s=>btoa(unescape(encodeURIComponent(s)));
+const say=t=>$("msg").textContent=t;
+async function load(){
+  const r=await fetch(api()+"?t="+Date.now(),{headers:hdr(),cache:"no-store"});
+  if(r.status===401||r.status===403)throw new Error("Token galat hai ya permission nahi hai.");
+  if(r.status===404)throw new Error("Repository ya data.json nahi mila. Naam check karein.");
+  if(!r.ok)throw new Error("Error "+r.status);
+  const j=await r.json();sha=j.sha;D=JSON.parse(dec(j.content));D.shipments=D.shipments||{};
+  $("setup").hidden=true;$("app").hidden=false;$("ph").value=D.phone||"";render();
+}
+async function commit(note){
+  say("Saving...");$("sv").disabled=true;
+  try{
+    const r=await fetch(api(),{method:"PUT",headers:hdr(),body:JSON.stringify({message:note,content:enc(JSON.stringify(D,null,2)),sha})});
+    if(r.status===409||r.status===422){await load();say("Kisi aur ne data badla tha. Fresh data load ho gaya, dobara save karein.");return}
+    if(!r.ok)throw new Error("Error "+r.status);
+    sha=(await r.json()).content.sha;
+    say("Save ho gaya. Customer page par 1-2 minute me dikhega.");render();
+  }catch(e){say("Save nahi hua: "+e.message)}finally{$("sv").disabled=false}
+}
+function render(){
+  const l=$("list");l.textContent="";
+  const ids=Object.keys(D.shipments);
+  if(!ids.length){l.textContent="Abhi koi parcel nahi hai.";return}
+  ids.forEach(id=>{
+    const s=D.shipments[id],row=document.createElement("div");row.className="item";
+    const t=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");
+    b.textContent=id;sm.textContent=s.status+" · "+(s.from||"-")+" to "+(s.to||"-");t.append(b,sm);
+    const u=document.createElement("button");u.className="alt";u.type="button";u.textContent="Update";
+    u.onclick=()=>{$("aid").value=id;$("afrom").value=s.from||"";$("ato").value=s.to||"";$("aeta").value=s.eta||"";$("ast").value=s.status;$("aw").focus();window.scrollTo(0,0)};
+    const d=document.createElement("button");d.className="alt";d.type="button";d.textContent="Delete";
+    d.onclick=()=>{if(d.dataset.s){delete D.shipments[id];commit("Delete "+id)}else{d.dataset.s=1;d.textContent="Pakka?"}};
+    const a=document.createElement("div");a.style.cssText="display:flex;gap:6px";a.append(u,d);row.append(t,a);l.append(row);
+  });
+}
+$("conn").onclick=async()=>{
+  cfg={o:$("own").value.trim(),r:$("rep").value.trim(),t:$("tok").value.trim()};
+  if(!cfg.o||!cfg.r||!cfg.t)return;
+  try{await load();localStorage.setItem("jmcfg",JSON.stringify(cfg))}catch(e){alert(e.message)}
+};
+$("af").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=i=>$(i).value.trim();
+  const id=v("aid").toUpperCase().replace(/[^A-Z0-9]/g,"");if(!id)return;
+  const s=D.shipments[id]||(D.shipments[id]={from:"",to:"",eta:"",status:"",events:[]});
+  if(v("afrom"))s.from=v("afrom");if(v("ato"))s.to=v("ato");if(v("aeta"))s.eta=v("aeta");
+  s.status=v("ast");
+  s.events.unshift({t:s.status,w:v("aw"),d:new Date().toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
+  commit(id+": "+s.status);
+});
+$("phs").onclick=()=>{D.phone=$("ph").value.trim();commit("Phone number")};
+$("out").onclick=()=>{localStorage.removeItem("jmcfg");location.reload()};
+if(cfg){load().catch(e=>{$("setup").hidden=false;alert(e.message)})}
+</script></body></html>
