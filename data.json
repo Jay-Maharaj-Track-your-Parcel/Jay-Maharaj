@@ -1,1 +1,17 @@
-{}
+{
+  "shipments": {
+    "JM1001": {
+      "from": "",
+      "to": "",
+      "eta": "29",
+      "status": "In transit",
+      "events": [
+        {
+          "t": "In transit",
+          "w": "Mumbai",
+          "d": "21 Dec, 10:39 pm"
+        }
+      ]
+    }
+  }
+}
