@@ -42,29 +42,6 @@
           "d": "21 Dec, 10:39 pm"
         }
       ]
-    },
-    "JM6570": {
-      "from": "Nadiad",
-      "to": "Uk",
-      "eta": "29",
-      "status": "Delivered",
-      "events": [
-        {
-          "t": "Delivered",
-          "w": "nadiad",
-          "d": "21 Dec, 10:52 pm"
-        },
-        {
-          "t": "Delivered",
-          "w": "nadiad",
-          "d": "21 Dec, 10:52 pm"
-        },
-        {
-          "t": "Delivered",
-          "w": "",
-          "d": "21 Dec, 10:52 pm"
-        }
-      ]
     }
   },
   "phone": "+91 9316164007"
