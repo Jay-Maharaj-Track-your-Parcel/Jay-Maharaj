@@ -4,8 +4,13 @@
       "from": "NADIAD",
       "to": "CANADA",
       "eta": "05 JANUARY 2027",
-      "status": "Picked up",
+      "status": "Departed origin",
       "events": [
+        {
+          "t": "Departed origin",
+          "w": "AHMEDABAD",
+          "d": "23 Dec, 12:21 pm"
+        },
         {
           "t": "Picked up",
           "w": "AHMEDABAD",
