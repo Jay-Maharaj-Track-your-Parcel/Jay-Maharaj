@@ -1,4 +1,18 @@
 {
-  "shipments": {},
+  "shipments": {
+    "JM1001": {
+      "from": "Nadiad",
+      "to": "CANADA",
+      "eta": "00-00-0000",
+      "status": "JM1001",
+      "events": [
+        {
+          "t": "JM1001",
+          "w": "",
+          "d": "23 Dec, 3:42 pm"
+        }
+      ]
+    }
+  },
   "phone": "+91 9316164007"
 }
