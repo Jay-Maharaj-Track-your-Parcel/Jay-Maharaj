@@ -4,8 +4,13 @@
       "from": "NADIAD",
       "to": "CANADA",
       "eta": "05 JANUARY 2027",
-      "status": "Departed origin",
+      "status": "In transit",
       "events": [
+        {
+          "t": "In transit",
+          "w": "AHMEDABAD-\tSHIPMENT ARRIVED AT ORIGIN",
+          "d": "23 Dec, 12:53 pm"
+        },
         {
           "t": "Departed origin",
           "w": "AHMEDABAD",
