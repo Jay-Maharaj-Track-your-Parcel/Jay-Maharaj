@@ -73,6 +73,7 @@ footer{margin-top:28px;color:var(--mute);font-size:.88rem;text-align:center}
 <h2>Daily update</h2>
 <form id="af" class="grid">
 <div class="full"><label for="aid">Tracking number</label><input id="aid" required placeholder="JM1002"></div>
+<div class="full"><label for="anm">Customer name</label><input id="anm" placeholder="Ramesh Patel"></div>
 <div><label for="afrom">From (for new parcels)</label><input id="afrom" placeholder="Surat"></div>
 <div><label for="ato">To (for new parcels)</label><input id="ato" placeholder="London, UK"></div>
 <div class="full"><label for="ast">Status</label>
@@ -125,9 +126,9 @@ function render(){
   ids.forEach(id=>{
     const s=D.shipments[id],row=document.createElement("div");row.className="item";
     const t=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");
-    b.textContent=id;sm.textContent=s.status+" · "+(s.from||"-")+" to "+(s.to||"-");t.append(b,sm);
+    b.textContent=s.name?id+" · "+s.name:id;sm.textContent=s.status+" · "+(s.from||"-")+" to "+(s.to||"-");t.append(b,sm);
     const u=document.createElement("button");u.className="alt";u.type="button";u.textContent="Update";
-    u.onclick=()=>{$("aid").value=id;$("afrom").value=s.from||"";$("ato").value=s.to||"";$("aeta").value=s.eta||"";setStatus(s.status);$("aw").focus();window.scrollTo(0,0)};
+    u.onclick=()=>{$("aid").value=id;$("anm").value=s.name||"";$("afrom").value=s.from||"";$("ato").value=s.to||"";$("aeta").value=s.eta||"";setStatus(s.status);$("aw").focus();window.scrollTo(0,0)};
     const d=document.createElement("button");d.className="alt";d.type="button";d.textContent="Delete";
     d.onclick=()=>{if(d.dataset.s){delete D.shipments[id];commit("Delete "+id)}else{d.dataset.s=1;d.textContent="Sure?"}};
     const a=document.createElement("div");a.style.cssText="display:flex;gap:6px";a.append(u,d);row.append(t,a);l.append(row);
@@ -150,7 +151,7 @@ $("af").addEventListener("submit",e=>{
   const id=v("aid").toUpperCase().replace(/[^A-Z0-9]/g,"");if(!id)return;
   if(v("ast")==="custom"&&!v("act")){say("Please type the status.");return}
   const s=D.shipments[id]||(D.shipments[id]={from:"",to:"",eta:"",status:"",events:[]});
-  if(v("afrom"))s.from=v("afrom");if(v("ato"))s.to=v("ato");if(v("aeta"))s.eta=v("aeta");
+  if(v("anm"))s.name=v("anm");if(v("afrom"))s.from=v("afrom");if(v("ato"))s.to=v("ato");if(v("aeta"))s.eta=v("aeta");
   s.status=v("ast")==="custom"?v("act"):v("ast");
   s.events.unshift({t:s.status,w:v("aw"),d:new Date().toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})});
   commit(id+": "+s.status);

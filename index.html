@@ -68,7 +68,7 @@ function show(id){
   if(!loaded){out.innerHTML='<div class="err">Loading...</div>';return}
   const s=D.shipments[id];
   if(!s){out.innerHTML='<div class="err"><b>Tracking number not found.</b><br>Please check the number and try again, or contact us.</div>';return}
-  out.innerHTML='<div class="ticket"><div class="top"><span class="status'+(s.status==="Delivered"?' done':'')+'">'+esc(s.status)+'</span><div class="id">'+esc(id)+'</div><div class="eta">'+esc(s.eta||"")+'</div></div>'
+  out.innerHTML='<div class="ticket"><div class="top"><span class="status'+(s.status==="Delivered"?' done':'')+'">'+esc(s.status)+'</span><div class="id">'+esc(id)+'</div>'+(s.name?'<div><small>Customer</small> <b>'+esc(s.name)+'</b></div>':'')+'<div class="eta">'+esc(s.eta||"")+'</div></div>'
   +'<div class="route"><div><small>From</small><b>'+esc(s.from||"-")+'</b></div><div style="text-align:right"><small>To</small><b>'+esc(s.to||"-")+'</b></div></div>'
   +'<ol>'+s.events.map(e=>'<li><b>'+esc(e.t)+'</b><span>'+esc(e.w||"")+(e.w?' · ':'')+esc(e.d)+'</span></li>').join("")+'</ol></div>';
 }
