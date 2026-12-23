@@ -1,18 +1,4 @@
 {
-  "shipments": {
-    "JM1001": {
-      "from": "Nadiad",
-      "to": "CANADA",
-      "eta": "05-01-2027",
-      "status": "SHIPMENT FORWARDED TO DESTINATION HUB",
-      "events": [
-        {
-          "t": "SHIPMENT FORWARDED TO DESTINATION HUB",
-          "w": "DELHI",
-          "d": "23 Dec, 3:37 pm"
-        }
-      ]
-    }
-  },
+  "shipments": {},
   "phone": "+91 9316164007"
 }
