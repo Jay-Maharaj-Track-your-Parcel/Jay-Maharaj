@@ -27,6 +27,19 @@
           "d": "23 Dec, 12:20 pm"
         }
       ]
+    },
+    "JM1002": {
+      "from": "NADIAD",
+      "to": "CANADA",
+      "eta": "05 JANUARY 2027",
+      "status": "In transit",
+      "events": [
+        {
+          "t": "In transit",
+          "w": "AHMEDABAD-\tSHIPMENT ARRIVED AT ORIGIN",
+          "d": "23 Dec, 12:56 pm"
+        }
+      ]
     }
   },
   "phone": "+91 9316164007"
