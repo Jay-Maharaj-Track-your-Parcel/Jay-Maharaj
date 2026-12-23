@@ -1,4 +1,18 @@
 {
-  "shipments": {},
+  "shipments": {
+    "JM1001": {
+      "from": "NADIAD",
+      "to": "CANADA",
+      "eta": "05 JANUARY 2027",
+      "status": "Picked up",
+      "events": [
+        {
+          "t": "Picked up",
+          "w": "AHMEDABAD",
+          "d": "23 Dec, 12:20 pm"
+        }
+      ]
+    }
+  },
   "phone": "+91 9316164007"
 }
