@@ -4,8 +4,13 @@
       "from": "NADIAD",
       "to": "AUSTRALIA",
       "eta": "00-00-0000",
-      "status": "Booked",
+      "status": "In transit",
       "events": [
+        {
+          "t": "In transit",
+          "w": "Ahmedabad\tArrived At Sort Facility",
+          "d": "26 Dec, 7:30 pm"
+        },
         {
           "t": "Booked",
           "w": "NADIAD",
