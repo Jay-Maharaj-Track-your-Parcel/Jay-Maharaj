@@ -8,6 +8,11 @@
       "events": [
         {
           "t": "In transit",
+          "w": "08:58 PM\tAhmedabad\tLeft Sort Facility",
+          "d": "27 Dec, 5:10 pm"
+        },
+        {
+          "t": "In transit",
           "w": "Ahmedabad\tArrived At Sort Facility",
           "d": "26 Dec, 7:30 pm"
         },
