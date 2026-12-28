@@ -61,6 +61,20 @@
         }
       ],
       "name": "NIDHI CHUDASAMA"
+    },
+    "JM1004": {
+      "from": "VASO",
+      "to": "USA",
+      "eta": "00-00-0000",
+      "status": "Booked",
+      "events": [
+        {
+          "t": "Booked",
+          "w": "NADIAD OFFICE RECEIVE",
+          "d": "28 Dec, 9:00 pm"
+        }
+      ],
+      "name": "ATIT PATEL"
     }
   },
   "phone": "+91 9316164007"
