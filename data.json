@@ -8,6 +8,11 @@
       "events": [
         {
           "t": "In transit",
+          "w": "Melbourne AU\tArrived at Facility",
+          "d": "30 Dec, 5:31 pm"
+        },
+        {
+          "t": "In transit",
           "w": "06:22 PM\tNew Delhi IN\tLeft Origin Facility 06:22 PM\tNew Delhi IN\tLeft Origin Facility",
           "d": "29 Dec, 1:31 pm"
         },
