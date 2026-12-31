@@ -173,8 +173,13 @@
       "from": "MATAR",
       "to": "USA",
       "eta": "00-00-0000",
-      "status": "Booked",
+      "status": "In transit",
       "events": [
+        {
+          "t": "In transit",
+          "w": "31/12/2026\t17:23\tMUMBAI\tSHIPMENT ARRIVED AT ORIGIN",
+          "d": "31 Dec, 7:14 pm"
+        },
         {
           "t": "Booked",
           "w": "NADIAD OFFICE RECEIVE",
