@@ -120,8 +120,13 @@
       "from": "ANAND",
       "to": "LONDON, UK",
       "eta": "00-00-0000",
-      "status": "Booked",
+      "status": "In transit",
       "events": [
+        {
+          "t": "In transit",
+          "w": "MUMBAI\tSHIPMENT HAS BEEN MANIFESTED",
+          "d": "31 Dec, 10:41 am"
+        },
         {
           "t": "Booked",
           "w": "NADIAD OFFICE RECEIVE",
