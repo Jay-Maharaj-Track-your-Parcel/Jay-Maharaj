@@ -43,8 +43,13 @@
       "from": "NADIAD",
       "to": "LONDON, UK",
       "eta": "00-00-0000",
-      "status": "In transit",
+      "status": "Delivered",
       "events": [
+        {
+          "t": "Delivered",
+          "w": "31/12/2026\t16:19\tRadlett\tDelivered, received by UDAY",
+          "d": "31 Dec, 7:13 pm"
+        },
         {
           "t": "In transit",
           "w": "31/12/2026\t06:17\tDocklands Hub\tConfirmed at Hub",
