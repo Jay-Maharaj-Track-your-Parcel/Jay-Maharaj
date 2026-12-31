@@ -47,6 +47,11 @@
       "events": [
         {
           "t": "In transit",
+          "w": "30/12/2026\t09:30\tUK\tCUSTOMS CLEARED",
+          "d": "31 Dec, 10:43 am"
+        },
+        {
+          "t": "In transit",
           "w": "SHIPMENT ARRIVERD AT UK",
           "d": "30 Dec, 2:14 pm"
         },
